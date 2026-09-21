@@ -4,7 +4,7 @@
 #              voice assistant with local/remote wake word support, dynamic LED UI
 #              customization, ambient noise filtering, and multi-room audio routing.
 # Author: Crypt0Beaver
-# Version: 1.1.0
+# Version: 1.2.0
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -53,7 +53,7 @@ esphome:
   # 🏢 Native project metadata tracking
   project:
     name: "Crypt0Beaver.m5stack-atom-echo"
-    version: "1.1.0"
+    version: "1.2.0"
 
   # Bootstrap Initialization Script
   on_boot:
@@ -1153,10 +1153,12 @@ script:
                 call.perform();
 
   - id: play_system_sound
+    mode: restart
     parameters:
       sound_name: string
     then:
       - lambda: 'ESP_LOGD("voice_assistant_custom", "Playing system sound: %s", sound_name.c_str());'
+      - script.execute: stop_wake_word
 
       # ROUTE 1: Local Hardware I2S Audio Playback
       - if:
