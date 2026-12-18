@@ -4,7 +4,7 @@
 #              voice assistant with local/remote wake word support, dynamic LED UI
 #              customization, ambient noise filtering, and multi-room audio routing.
 # Author: Crypt0Beaver
-# Version: 1.2.0
+# Version: 1.3.0
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -53,7 +53,7 @@ esphome:
   # 🏢 Native project metadata tracking
   project:
     name: "Crypt0Beaver.m5stack-atom-echo"
-    version: "1.2.0"
+    version: "1.3.0"
 
   # Bootstrap Initialization Script
   on_boot:
@@ -106,6 +106,7 @@ esp32:
       CONFIG_ESP32_WIFI_AMPDU_TX_ENA: "n" # Maximizes available SRAM overhead by reducing WiFi tx memory footprint
     advanced: 
       sram1_as_iram: True # Maps SRAM1 region as Instruction RAM to speed up micro-wake-word processing
+      flash_chip: gd
 
 ota:
   - platform: esphome
